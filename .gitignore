@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Configuración local y secretos
+.env
+.env.*
+
+# Checkpoints: excluir todos salvo los tres modelos finales
+checkpoints/*
+!checkpoints/DQN Cartpole/
+checkpoints/DQN Cartpole/*
+!checkpoints/DQN Cartpole/dqn_v6_EXITOSO.pth
+
+!checkpoints/DQN Lunar/
+checkpoints/DQN Lunar/*
+!checkpoints/DQN Lunar/dqn_lunar_EXITOSO.pth
+
+!checkpoints/PPO Cartpole/
+checkpoints/PPO Cartpole/*
+!checkpoints/PPO Cartpole/ppo_v8_EXITOSO_20260503_124747.pth
+
+# Checkpoints y resultados generados dentro del código
+/codigo/**/checkpoints/
+
+# Otros modelos
+*.pt
+*.ckpt
+
+# Datos de experimentación
+experimentos/
+*.csv
+
+# Archivos temporales
+*.log
+.DS_Store
+Thumbs.db
