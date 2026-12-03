@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![Gymnasium](https://img.shields.io/badge/Gymnasium-Reinforcement%20Learning-0081A5)](https://gymnasium.farama.org/)
-[![Status](https://img.shields.io/badge/Estado-Completado-success)]()
+[![Status](https://img.shields.io/badge/Status-Completed-brightgreen)](https://github.com/Thector4/TFG-Deep-Reinforcement-Learning)
 
 **Trabajo de Fin de Grado — Grado en Ingeniería Informática (Universidad San Jorge)**
 
