@@ -1,684 +1,446 @@
-\# Estudio comparativo de algoritmos de Deep Reinforcement Learning
+# Estudio comparativo de algoritmos de Deep Reinforcement Learning
 
+[![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![Gymnasium](https://img.shields.io/badge/Gymnasium-Reinforcement%20Learning-0081A5)](https://gymnasium.farama.org/)
+[![Status](https://img.shields.io/badge/Estado-Completado-success)]()
 
+**Trabajo de Fin de Grado — Grado en Ingeniería Informática (Universidad San Jorge)**
 
-\*\*Comparative Study of Deep Reinforcement Learning Algorithms in Different Simulation Environments\*\*
+[Español](#español) | [English](#english)
 
+---
 
+# Español
 
-\[🇪🇸 Español](#español) · \[🇬🇧 English](#english)
+## Descripción
 
+Este proyecto corresponde a mi Trabajo de Fin de Grado y consiste en un estudio comparativo de dos algoritmos de **Deep Reinforcement Learning (DRL)**: Deep Q-Network (DQN) y Proximal Policy Optimization (PPO).
 
+El objetivo principal es implementar ambos algoritmos y evaluar su comportamiento en diferentes entornos de aprendizaje por refuerzo, analizando su capacidad de aprendizaje, estabilidad y rendimiento.
 
-\*\*Autor:\*\* Héctor Anguita  
+Para ello, se han realizado cuatro experimentos:
 
-\*\*Director:\*\* Sergio Jimeno  
+- DQN en CartPole-v1.
+- DQN en LunarLander-v3.
+- PPO en CartPole-v1.
+- PPO en LunarLander-v3.
 
-\*\*Universidad San Jorge\*\* · Grado en Ingeniería Informática · Junio de 2026
+Los algoritmos se han implementado utilizando Python y PyTorch, y los entornos se han gestionado mediante Gymnasium.
 
+## Resultados
 
+A continuación se muestran las gráficas obtenidas durante los experimentos:
 
-\---
+### DQN
 
+**CartPole-v1**
 
+![Resultados DQN CartPole](resultados/dqn_cartpole.png)
 
-\# Español
+**LunarLander-v3**
 
+![Resultados DQN LunarLander](resultados/dqn_lunar.png)
 
+### PPO
 
-\## Descripción
+**CartPole-v1**
 
+![Resultados PPO CartPole](resultados/ppo_cartpole.png)
 
+**LunarLander-v3**
 
-Proyecto de investigación y experimentación centrado en la implementación y comparación de algoritmos de \*\*Deep Reinforcement Learning (DRL)\*\* en diferentes entornos de simulación.
+![Resultados PPO LunarLander](resultados/ppo_lunar.png)
 
+### Resumen de resultados
 
-
-El trabajo estudia dos enfoques de aprendizaje por refuerzo profundo:
-
-
-
-\- \*\*Deep Q-Network (DQN):\*\* algoritmo basado en valor (\*value-based\*), que utiliza una red neuronal para estimar el valor de las acciones.
-
-\- \*\*Proximal Policy Optimization (PPO):\*\* algoritmo basado en política (\*policy-based\*), que optimiza la política del agente mediante actualizaciones restringidas.
-
-
-
-Ambos algoritmos se implementaron en Python utilizando \*\*PyTorch\*\* y se evaluaron en dos entornos de Gymnasium con distinta complejidad.
-
-
-
-El objetivo no fue únicamente conseguir que los agentes resolvieran los entornos, sino también analizar su comportamiento, estudiar el efecto de los hiperparámetros y documentar los problemas encontrados durante el desarrollo.
-
-
-
-\## Entornos de simulación
-
-
-
-| Entorno | Descripción | Complejidad |
-
+| Algoritmo | Entorno | Resultado |
 |---|---|---|
+| DQN | CartPole-v1 | Aprendizaje satisfactorio |
+| DQN | LunarLander-v3 | Modelo entrenado y evaluado |
+| PPO | CartPole-v1 | Aprendizaje satisfactorio |
+| PPO | LunarLander-v3 | No se consiguió un aprendizaje estable con la configuración probada |
 
-| CartPole-v1 | Mantener un péndulo equilibrado sobre un carrito en movimiento. | Baja |
+Los resultados muestran diferencias en el comportamiento de ambos algoritmos dependiendo de las características del entorno y de los parámetros de entrenamiento.
 
-| LunarLander-v3 | Controlar el descenso y aterrizaje de una nave espacial. | Media-alta |
+## Algoritmos implementados
 
+### Deep Q-Network (DQN)
 
+DQN es un algoritmo de aprendizaje por refuerzo basado en valores que utiliza una red neuronal para aproximar la función Q.
 
-\## Resultados
+La implementación incorpora los siguientes mecanismos:
 
+- **Experience Replay:** almacenamiento de experiencias para reutilizarlas durante el entrenamiento.
+- **Target Network:** red objetivo para mejorar la estabilidad del aprendizaje.
+- **Epsilon-Greedy:** estrategia que equilibra exploración y explotación.
+- **Actualización de la red neuronal:** optimización de la estimación de los valores Q.
 
+### Proximal Policy Optimization (PPO)
 
-Se realizaron múltiples iteraciones y ajustes de hiperparámetros para estudiar la evolución de cada algoritmo.
+PPO es un algoritmo de aprendizaje por refuerzo basado en políticas que busca mejorar la estabilidad de las actualizaciones de la política.
 
+La implementación trabaja con los siguientes elementos:
 
+- **Clipped Surrogate Objective:** limita los cambios de la política durante las actualizaciones.
+- **Generalized Advantage Estimation (GAE):** estimación de ventajas para mejorar el aprendizaje.
+- **Redes de política y valor:** permiten estimar las acciones y el valor de los estados.
+- **Minibatches y múltiples épocas:** reutilización de las experiencias recopiladas durante el entrenamiento.
+- **Entropy Bonus:** favorece la exploración durante el aprendizaje.
 
-| Algoritmo | Entorno | Mejor media de 100 episodios | Resultado |
+## Tecnologías utilizadas
 
-|---|---|---:|---|
+- **Python 3.10:** lenguaje principal del proyecto.
+- **PyTorch:** implementación y entrenamiento de las redes neuronales.
+- **Gymnasium:** entornos de aprendizaje por refuerzo.
+- **NumPy:** operaciones numéricas.
+- **Matplotlib:** generación de gráficas y visualización de resultados.
+- **Pygame:** soporte de visualización de los entornos.
 
-| DQN | CartPole | 476,6 | Resuelto |
-
-| PPO | CartPole | 477,1 | Resuelto |
-
-| DQN | LunarLander | — | Resuelto |
-
-| PPO | LunarLander | No alcanzó un aprendizaje estable | No resuelto |
-
-
-
-Para considerar resuelto CartPole se utilizó el umbral de 475 puntos de media en los últimos 100 episodios. En LunarLander se utilizó un umbral de 200 puntos.
-
-
-
-\### Gráficas de entrenamiento
-
-
-
-\*\*DQN – CartPole\*\*
-
-
-
-!\[DQN CartPole](resultados/dqn\_cartpole.png)
-
-
-
-\*\*PPO – CartPole\*\*
-
-
-
-!\[PPO CartPole](resultados/ppo\_cartpole.png)
-
-
-
-\*\*DQN – LunarLander\*\*
-
-
-
-!\[DQN LunarLander](resultados/dqn\_lunar.png)
-
-
-
-\*\*PPO – LunarLander\*\*
-
-
-
-!\[PPO LunarLander](resultados/ppo\_lunar.png)
-
-
-
-\### Conclusiones principales
-
-
-
-\- DQN consiguió resolver ambos entornos con una configuración relativamente sencilla.
-
-\- PPO consiguió resolver CartPole, aunque necesitó más episodios de entrenamiento que DQN.
-
-\- PPO no consiguió resolver LunarLander después de 18 versiones y diferentes ajustes de arquitectura, hiperparámetros y estrategias de entrenamiento.
-
-\- En LunarLander se observaron resultados positivos puntuales durante algunas pruebas de PPO, pero no se consolidaron en un aprendizaje estable.
-
-\- Una mayor complejidad de la red neuronal no garantizó mejores resultados. La elección de la arquitectura y los hiperparámetros dependió del entorno.
-
-
-
-Uno de los aprendizajes más relevantes fue comprobar que el rendimiento de un algoritmo depende tanto de su naturaleza como de los detalles de implementación y de las características del entorno.
-
-
-
-\## Organización del repositorio
-
-
+## Estructura del repositorio
 
 ```text
-
 TFG-Deep-Reinforcement-Learning/
-
 │
-
-├── codigo/
-
-│   ├── DQN Cartpole/
-
-│   ├── DQN Lunar/
-
-│   ├── PPO Cartpole/
-
-│   └── PPO Lunar/
-
-│
-
 ├── checkpoints/
-
 │   ├── DQN Cartpole/
-
+│   │   └── dqn_v6_EXITOSO.pth
 │   ├── DQN Lunar/
-
+│   │   └── dqn_lunar_EXITOSO.pth
 │   └── PPO Cartpole/
-
+│       └── ppo_v8_EXITOSO_20260503_124747.pth
 │
-
+├── codigo/
+│   ├── DQN Cartpole/
+│   │   ├── dqn_agent_v6.py
+│   │   └── train_dqn_v6.py
+│   │
+│   ├── DQN Lunar/
+│   │   ├── dqn_agent_v1.py
+│   │   └── train_dqn_v1.py
+│   │
+│   ├── PPO Cartpole/
+│   │   ├── ppo_agent_v7.py
+│   │   └── train_ppo_v8.py
+│   │
+│   └── PPO Lunar/
+│       ├── ppo_agent_v8.py
+│       └── train_ppo_v8.py
+│
 ├── demostraciones/
-
-│   ├── dqn\_final\_cartpole.py
-
-│   ├── dqn\_final\_lunar.py
-
-│   └── ppo\_final\_cartpole.py
-
+│   ├── dqn_final_cartpole.py
+│   ├── dqn_final_lunar.py
+│   └── ppo_final_cartpole.py
 │
-
 ├── memoria/
-
-│   └── TFG\_Informatica.pdf
-
+│   └── TFG_Informatica.pdf
 │
-
 ├── resultados/
-
-│   ├── dqn\_cartpole.png
-
-│   ├── dqn\_lunar.png
-
-│   ├── ppo\_cartpole.png
-
-│   └── ppo\_lunar.png
-
+│   ├── dqn_cartpole.png
+│   ├── dqn_lunar.png
+│   ├── ppo_cartpole.png
+│   └── ppo_lunar.png
 │
-
 ├── .gitignore
-
+├── README.md
 └── requirements.txt
-
 ```
 
+## Instalación
 
+Se recomienda utilizar Python 3.10.
 
-\### Selección del código
+1. Clonar el repositorio:
 
+```bash
+git clone https://github.com/Thector4/TFG-Deep-Reinforcement-Learning.git
+cd TFG-Deep-Reinforcement-Learning
+```
 
+2. Crear un entorno virtual:
 
-Durante el desarrollo se implementaron y evaluaron diferentes versiones de los algoritmos, modificando arquitecturas neuronales, hiperparámetros y estrategias de entrenamiento.
-
-
-
-Este repositorio contiene una selección de las versiones finales y de los archivos necesarios para ejecutar los cuatro experimentos principales. \*\*No se incluyen todas las iteraciones ni los archivos temporales de experimentación\*\*, ya que la evolución completa del trabajo, las pruebas realizadas y los problemas encontrados están documentados en la memoria del TFG.
-
-
-
-Se incluyen tres modelos entrenados para reproducir las demostraciones: DQN en CartPole, DQN en LunarLander y PPO en CartPole. No se incluye un modelo exitoso de PPO para LunarLander porque no se consiguió resolver ese entorno.
-
-
-
-\## Tecnologías utilizadas
-
-
-
-\- Python 3.10
-
-\- PyTorch
-
-\- Gymnasium
-
-\- NumPy
-
-\- Matplotlib
-
-\- Pandas
-
-\- CUDA 12.8
-
-
-
-\### Hardware de referencia
-
-
-
-\- \*\*CPU:\*\* AMD Ryzen 9 9900X
-
-\- \*\*GPU:\*\* NVIDIA GeForce RTX 5070 Ti (16 GB)
-
-\- \*\*RAM:\*\* 64 GB DDR5
-
-
-
-\## Instalación
-
-
-
-Se recomienda utilizar Python 3.10 y un entorno virtual.
-
-
-
-```powershell
-
+```bash
 py -3.10 -m venv .venv
+```
 
-.\\.venv\\Scripts\\Activate.ps1
+3. Activar el entorno virtual en Windows:
 
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
+4. Instalar las dependencias:
 
-python -m pip install --upgrade pip
-
+```bash
 pip install -r requirements.txt
-
 ```
 
+## Ejecutar las demostraciones
 
+El repositorio incluye tres scripts para ejecutar los modelos entrenados.
 
-La configuración de dependencias del repositorio utiliza una versión nightly de PyTorch con CUDA 12.8. La ejecución con GPU se ha comprobado en una NVIDIA RTX 5070 Ti.
+Las demostraciones deben ejecutarse desde el directorio raíz del repositorio.
 
-
-
-\## Ejecutar las demostraciones
-
-
-
-Las demostraciones utilizan los modelos entrenados incluidos en `checkpoints/`.
-
-
-
-Desde la raíz del repositorio, se pueden ejecutar en PowerShell de la siguiente manera:
-
-
-
-\*\*DQN – CartPole\*\*
-
-
+### DQN — CartPole
 
 ```powershell
-
-$env:PYTHONPATH = "$PWD\\codigo\\DQN Cartpole"
-
-python .\\demostraciones\\dqn\_final\_cartpole.py
-
+$env:PYTHONPATH = "$PWD\codigo\DQN Cartpole"
+python .\demostraciones\dqn_final_cartpole.py
 ```
 
-
-
-\*\*DQN – LunarLander\*\*
-
-
+### DQN — LunarLander
 
 ```powershell
-
-$env:PYTHONPATH = "$PWD\\codigo\\DQN Lunar"
-
-python .\\demostraciones\\dqn\_final\_lunar.py
-
+$env:PYTHONPATH = "$PWD\codigo\DQN Lunar"
+python .\demostraciones\dqn_final_lunar.py
 ```
 
-
-
-\*\*PPO – CartPole\*\*
-
-
+### PPO — CartPole
 
 ```powershell
-
-$env:PYTHONPATH = "$PWD\\codigo\\PPO Cartpole"
-
-python .\\demostraciones\\ppo\_final\_cartpole.py
-
+$env:PYTHONPATH = "$PWD\codigo\PPO Cartpole"
+python .\demostraciones\ppo_final_cartpole.py
 ```
 
+## Modelos incluidos
 
+Se incluyen los modelos entrenados seleccionados para las demostraciones:
 
-Las demostraciones se ejecutan con renderizado visual y muestran cinco episodios.
-
-
-
-\## Memoria del TFG
-
-
-
-La memoria completa incluye el estado del arte, metodología, desarrollo de los algoritmos, evolución de los experimentos, resultados y conclusiones.
-
-
-
-\[Consultar la memoria completa en PDF](memoria/TFG\_Informatica.pdf)
-
-
-
-\---
-
-
-
-\# English
-
-
-
-\## Project overview
-
-
-
-Research and experimentation project focused on implementing and comparing \*\*Deep Reinforcement Learning (DRL)\*\* algorithms across different simulation environments.
-
-
-
-The study explores two deep reinforcement learning approaches:
-
-
-
-\- \*\*Deep Q-Network (DQN):\*\* a value-based algorithm that uses a neural network to estimate action values.
-
-\- \*\*Proximal Policy Optimization (PPO):\*\* a policy-based algorithm that optimizes the agent's policy through constrained updates.
-
-
-
-Both algorithms were implemented in Python using \*\*PyTorch\*\* and evaluated in two Gymnasium environments with different levels of complexity.
-
-
-
-The goal was not only to train agents to solve the environments, but also to analyze their behavior, study the impact of hyperparameters, and document the challenges encountered during development.
-
-
-
-\## Simulation environments
-
-
-
-| Environment | Description | Complexity |
-
+| Algoritmo | Entorno | Archivo |
 |---|---|---|
+| DQN | CartPole-v1 | `dqn_v6_EXITOSO.pth` |
+| DQN | LunarLander-v3 | `dqn_lunar_EXITOSO.pth` |
+| PPO | CartPole-v1 | `ppo_v8_EXITOSO_20260503_124747.pth` |
 
-| CartPole-v1 | Balance a pole attached to a moving cart. | Low |
+Los checkpoints permiten ejecutar las demostraciones sin tener que repetir el proceso de entrenamiento.
 
-| LunarLander-v3 | Control a spacecraft's descent and landing. | Medium-high |
+## Documentación
 
+El desarrollo completo, la metodología, los experimentos y el análisis de resultados se encuentran recogidos en la memoria del Trabajo de Fin de Grado.
 
+[**Consultar memoria del TFG (PDF)**](memoria/TFG_Informatica.pdf)
 
-\## Results
+## Autor
 
+**Héctor Anguita**
 
+Grado en Ingeniería Informática  
+Universidad San Jorge
 
-Multiple iterations and hyperparameter adjustments were carried out to study the behavior and progress of each algorithm.
+---
 
+# English
 
+## Description
 
-| Algorithm | Environment | Best 100-episode average | Outcome |
+This project is my Bachelor's Degree Final Project and consists of a comparative study of two **Deep Reinforcement Learning (DRL)** algorithms: Deep Q-Network (DQN) and Proximal Policy Optimization (PPO).
 
-|---|---|---:|---|
+The main objective is to implement both algorithms and evaluate their behaviour in different reinforcement learning environments, analysing their learning capabilities, stability and performance.
 
-| DQN | CartPole | 476.6 | Solved |
+Four experiments were carried out:
 
-| PPO | CartPole | 477.1 | Solved |
+- DQN on CartPole-v1.
+- DQN on LunarLander-v3.
+- PPO on CartPole-v1.
+- PPO on LunarLander-v3.
 
-| DQN | LunarLander | — | Solved |
+Both algorithms were implemented using Python and PyTorch, while Gymnasium was used to manage the reinforcement learning environments.
 
-| PPO | LunarLander | No stable learning achieved | Not solved |
+## Results
 
+The following graphs show the results obtained during the experiments:
 
+### DQN
 
-The success threshold was an average of 475 points over the last 100 episodes for CartPole, and 200 points for LunarLander.
+**CartPole-v1**
 
+![DQN CartPole results](resultados/dqn_cartpole.png)
 
+**LunarLander-v3**
 
-\### Training graphs
+![DQN LunarLander results](resultados/dqn_lunar.png)
 
+### PPO
 
+**CartPole-v1**
 
-\*\*DQN – CartPole\*\*
+![PPO CartPole results](resultados/ppo_cartpole.png)
 
+**LunarLander-v3**
 
+![PPO LunarLander results](resultados/ppo_lunar.png)
 
-!\[DQN CartPole](resultados/dqn\_cartpole.png)
+### Results summary
 
+| Algorithm | Environment | Result |
+|---|---|---|
+| DQN | CartPole-v1 | Successful learning |
+| DQN | LunarLander-v3 | Model trained and evaluated |
+| PPO | CartPole-v1 | Successful learning |
+| PPO | LunarLander-v3 | Stable learning was not achieved with the tested configuration |
 
+The results highlight differences in the behaviour of both algorithms depending on the characteristics of the environment and the training parameters.
 
-\*\*PPO – CartPole\*\*
+## Implemented algorithms
 
+### Deep Q-Network (DQN)
 
+DQN is a value-based reinforcement learning algorithm that uses a neural network to approximate the Q-function.
 
-!\[PPO CartPole](resultados/ppo\_cartpole.png)
+The implementation incorporates the following mechanisms:
 
+- **Experience Replay:** stores experiences so they can be reused during training.
+- **Target Network:** uses a separate target network to improve learning stability.
+- **Epsilon-Greedy:** balances exploration and exploitation.
+- **Neural Network Updates:** optimises the estimated Q-values.
 
+### Proximal Policy Optimization (PPO)
 
-\*\*DQN – LunarLander\*\*
+PPO is a policy-based reinforcement learning algorithm designed to improve the stability of policy updates.
 
+The implementation includes the following components:
 
+- **Clipped Surrogate Objective:** limits policy changes during updates.
+- **Generalized Advantage Estimation (GAE):** estimates advantages to improve learning.
+- **Policy and Value Networks:** estimate actions and state values.
+- **Minibatches and Multiple Epochs:** reuse collected experiences during training.
+- **Entropy Bonus:** encourages exploration throughout the learning process.
 
-!\[DQN LunarLander](resultados/dqn\_lunar.png)
+## Technologies
 
-
-
-\*\*PPO – LunarLander\*\*
-
-
-
-!\[PPO LunarLander](resultados/ppo\_lunar.png)
-
-
-
-\### Key findings
-
-
-
-\- DQN successfully solved both environments using a relatively simple configuration.
-
-\- PPO solved CartPole, although it required more training episodes than DQN.
-
-\- PPO did not solve LunarLander after 18 versions involving different architectures, hyperparameters, and training strategies.
-
-\- Some PPO LunarLander experiments achieved positive results, but these were not sustained as stable learning.
-
-\- Increasing neural network complexity did not necessarily improve performance. Architecture and hyperparameter choices depended on the environment.
-
-
-
-One of the main takeaways was that algorithm performance depends not only on its underlying approach, but also on implementation details and environment characteristics.
-
-
-
-\## Repository structure
-
-
+- **Python 3.10:** main programming language.
+- **PyTorch:** neural network implementation and training.
+- **Gymnasium:** reinforcement learning environments.
+- **NumPy:** numerical operations.
+- **Matplotlib:** graph generation and result visualisation.
+- **Pygame:** environment visualisation support.
+
+## Repository structure
 
 ```text
-
 TFG-Deep-Reinforcement-Learning/
-
 │
-
-├── codigo/
-
-│   ├── DQN Cartpole/
-
-│   ├── DQN Lunar/
-
-│   ├── PPO Cartpole/
-
-│   └── PPO Lunar/
-
-│
-
 ├── checkpoints/
-
 │   ├── DQN Cartpole/
-
+│   │   └── dqn_v6_EXITOSO.pth
 │   ├── DQN Lunar/
-
+│   │   └── dqn_lunar_EXITOSO.pth
 │   └── PPO Cartpole/
-
+│       └── ppo_v8_EXITOSO_20260503_124747.pth
 │
-
+├── codigo/
+│   ├── DQN Cartpole/
+│   │   ├── dqn_agent_v6.py
+│   │   └── train_dqn_v6.py
+│   │
+│   ├── DQN Lunar/
+│   │   ├── dqn_agent_v1.py
+│   │   └── train_dqn_v1.py
+│   │
+│   ├── PPO Cartpole/
+│   │   ├── ppo_agent_v7.py
+│   │   └── train_ppo_v8.py
+│   │
+│   └── PPO Lunar/
+│       ├── ppo_agent_v8.py
+│       └── train_ppo_v8.py
+│
 ├── demostraciones/
-
+│   ├── dqn_final_cartpole.py
+│   ├── dqn_final_lunar.py
+│   └── ppo_final_cartpole.py
+│
 ├── memoria/
-
+│   └── TFG_Informatica.pdf
+│
 ├── resultados/
-
+│   ├── dqn_cartpole.png
+│   ├── dqn_lunar.png
+│   ├── ppo_cartpole.png
+│   └── ppo_lunar.png
+│
 ├── .gitignore
-
+├── README.md
 └── requirements.txt
-
 ```
 
+## Installation
 
+Python 3.10 is recommended.
 
-\## Code selection
+1. Clone the repository:
 
+```bash
+git clone https://github.com/Thector4/TFG-Deep-Reinforcement-Learning.git
+cd TFG-Deep-Reinforcement-Learning
+```
 
+2. Create a virtual environment:
 
-Throughout the project, multiple versions of the algorithms were implemented and evaluated, experimenting with neural network architectures, hyperparameters, and training strategies.
-
-
-
-This repository contains a selection of the final versions and the files required to run the four main experiments. \*\*It does not include every experimental iteration or temporary file.\*\* The full development process, experiments, and challenges are documented in the final thesis.
-
-
-
-Three trained models are included for demonstration purposes: DQN on CartPole, DQN on LunarLander, and PPO on CartPole. No successful PPO LunarLander model is included because the environment was not solved.
-
-
-
-\## Technologies
-
-
-
-\- Python 3.10
-
-\- PyTorch
-
-\- Gymnasium
-
-\- NumPy
-
-\- Matplotlib
-
-\- Pandas
-
-\- CUDA 12.8
-
-
-
-\### Reference hardware
-
-
-
-\- \*\*CPU:\*\* AMD Ryzen 9 9900X
-
-\- \*\*GPU:\*\* NVIDIA GeForce RTX 5070 Ti (16 GB)
-
-\- \*\*RAM:\*\* 64 GB DDR5
-
-
-
-\## Installation
-
-
-
-Python 3.10 and a virtual environment are recommended.
-
-
-
-```powershell
-
+```bash
 py -3.10 -m venv .venv
+```
 
-.\\.venv\\Scripts\\Activate.ps1
+3. Activate the virtual environment on Windows:
 
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
+4. Install the dependencies:
 
-python -m pip install --upgrade pip
-
+```bash
 pip install -r requirements.txt
-
 ```
 
+## Running the demonstrations
 
+The repository includes three scripts to run the trained models.
 
-The repository dependency configuration uses a PyTorch nightly build with CUDA 12.8. GPU execution was tested on an NVIDIA RTX 5070 Ti.
+All demonstrations must be executed from the repository root directory.
 
-
-
-\## Running the demonstrations
-
-
-
-The demonstrations use the trained models included in `checkpoints/`.
-
-
-
-From the repository root, run the following commands in PowerShell:
-
-
-
-\*\*DQN – CartPole\*\*
-
-
+### DQN — CartPole
 
 ```powershell
-
-$env:PYTHONPATH = "$PWD\\codigo\\DQN Cartpole"
-
-python .\\demostraciones\\dqn\_final\_cartpole.py
-
+$env:PYTHONPATH = "$PWD\codigo\DQN Cartpole"
+python .\demostraciones\dqn_final_cartpole.py
 ```
 
-
-
-\*\*DQN – LunarLander\*\*
-
-
+### DQN — LunarLander
 
 ```powershell
-
-$env:PYTHONPATH = "$PWD\\codigo\\DQN Lunar"
-
-python .\\demostraciones\\dqn\_final\_lunar.py
-
+$env:PYTHONPATH = "$PWD\codigo\DQN Lunar"
+python .\demostraciones\dqn_final_lunar.py
 ```
 
-
-
-\*\*PPO – CartPole\*\*
-
-
+### PPO — CartPole
 
 ```powershell
-
-$env:PYTHONPATH = "$PWD\\codigo\\PPO Cartpole"
-
-python .\\demostraciones\\ppo\_final\_cartpole.py
-
+$env:PYTHONPATH = "$PWD\codigo\PPO Cartpole"
+python .\demostraciones\ppo_final_cartpole.py
 ```
 
+## Included models
 
+The repository includes the selected trained models used in the demonstrations:
 
-Each demonstration opens a visual simulation and runs five episodes.
+| Algorithm | Environment | File |
+|---|---|---|
+| DQN | CartPole-v1 | `dqn_v6_EXITOSO.pth` |
+| DQN | LunarLander-v3 | `dqn_lunar_EXITOSO.pth` |
+| PPO | CartPole-v1 | `ppo_v8_EXITOSO_20260503_124747.pth` |
 
+These checkpoints allow the demonstrations to be executed without repeating the training process.
 
+## Documentation
 
-\## Final thesis
+The complete development process, methodology, experiments and results analysis are documented in the Bachelor's Degree Final Project report.
 
+[**View the Final Project Report (PDF)**](memoria/TFG_Informatica.pdf)
 
+## Author
 
-The complete thesis includes the literature review, methodology, algorithm development, experimental iterations, results, and conclusions.
+**Héctor Anguita**
 
-
-
-\[Read the complete thesis (PDF)](memoria/TFG\_Informatica.pdf)
-
+Bachelor's Degree in Computer Engineering  
+Universidad San Jorge
